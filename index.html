@@ -1,329 +1,195 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OEIRU | VKostovsky</title>
-    <meta name="description" content="Personal portfolio of VKostovsky - C++, Python, JavaScript developer, OpenGL enthusiast">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-14px)' },
-                        },
-                        pulseSoft: {
-                            '0%, 100%': { opacity: '0.42' },
-                            '50%': { opacity: '0.78' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            overflow-x: hidden;
-        }
-
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .skill-tag,
-        .social-link,
-        .project-card {
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover,
-        .social-link:hover,
-        .project-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.84);
-            backdrop-filter: blur(16px);
-        }
-
-        .dark .glass-card {
-            background: rgba(31, 41, 55, 0.78);
-        }
-
-        .hero-grid {
-            background-image:
-                linear-gradient(rgba(99, 102, 241, 0.09) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.09) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(circle at center, black, transparent 72%);
-        }
-
-        .dark .hero-grid {
-            background-image:
-                linear-gradient(rgba(147, 197, 253, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(147, 197, 253, 0.08) 1px, transparent 1px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Костовский Владимир — резюме · C++ / C#/.NET / Linux / ML</title>
+<meta name="description" content="Четыре версии резюме Костовского Владимира под вакансии: C++, C#/.NET, системный администратор Linux, Python/ML. Новосибирск, выпускник ФПМИ НГТУ 2026.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Костовский Владимир — резюме · C++ / C#/.NET / Linux / ML">
+<meta property="og:description" content="Четыре версии резюме под вакансии: C++, C#/.NET, системный администратор Linux, Python/ML. Новосибирск, выпускник ФПМИ НГТУ 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect width='100' height='100' x='-50' y='-50' fill='%230a0a0f'/%3E%3Cpath fill='%23e60012' d='M0-46 8.8-12.2 43.7-14.2 16.3 7.6 26.4 41.1 0 20.2-26.4 41.1-16.3 7.6-43.7-14.2-8.8-12.2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Oswald:wght@500;600;700&family=Rubik:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
 </head>
-<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
-    <button id="theme-toggle" class="fixed top-6 right-6 z-50 p-3 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 backdrop-blur" aria-label="Переключить тему">
-        <svg id="sun-icon" class="w-6 h-6 hidden dark:block text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-        </svg>
-        <svg id="moon-icon" class="w-6 h-6 block dark:hidden text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-        </svg>
-    </button>
+<body>
 
-    <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 dark:from-gray-950 dark:via-slate-950 dark:to-indigo-950"></div>
-        <div class="hero-grid absolute inset-0"></div>
-        <div class="absolute top-16 left-10 md:left-24 w-72 h-72 bg-blue-400/25 rounded-full blur-3xl animate-pulse-soft"></div>
-        <div class="absolute bottom-16 right-10 md:right-24 w-96 h-96 bg-purple-500/25 rounded-full blur-3xl animate-pulse-soft" style="animation-delay: 1.2s"></div>
-        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl animate-float"></div>
+<a class="skip" href="#profile">К содержанию</a>
 
-        <div class="relative z-10 text-center max-w-5xl mx-auto">
-            <p class="text-sm md:text-base uppercase tracking-[0.35em] text-blue-600 dark:text-blue-300 font-semibold mb-5 animate-fade-in-up">
-                C++ · Python · JavaScript · OpenGL
-            </p>
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-300 dark:via-cyan-300 dark:to-purple-300 bg-clip-text text-transparent animate-fade-in-up">
-                OEIRU
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-6 animate-fade-in-up" style="animation-delay: 0.1s">
-                VKostovsky
-            </p>
-            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s">
-                Начинающий разработчик и любознательный исследователь программирования.
-                Интересуюсь C++, Python, JavaScript, компьютерной графикой, OpenGL и тем, как всё устроено под капотом.
-            </p>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="defs" aria-hidden="true"></div>
 
-            <div class="flex flex-wrap justify-center gap-4 mb-12 animate-fade-in-up" style="animation-delay: 0.3s">
-                <a href="mailto:VladimirKostovsky@yandex.ru" class="social-link px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    Email
-                </a>
-                <a href="https://t.me/VKostovsky" target="_blank" rel="noreferrer" class="social-link px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    Telegram
-                </a>
-                <a href="https://github.com/oeiru" target="_blank" rel="noreferrer" class="social-link px-6 py-3 bg-gray-900 dark:bg-gray-800 hover:bg-black dark:hover:bg-gray-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    GitHub
-                </a>
-                <a href="#projects" class="social-link px-6 py-3 bg-white/85 dark:bg-gray-800/85 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white rounded-full font-semibold shadow-lg hover:shadow-xl backdrop-blur">
-                    Проекты
-                </a>
-            </div>
+<div id="boot" aria-hidden="true">
+  <svg viewBox="0 0 240 240"><use href="#p-burst"/></svg>
+  <div class="bt">KOSTOVSKY // CV</div>
+  <div class="bs">загружаем резюме</div>
+</div>
 
-            <div class="flex justify-center gap-6 animate-fade-in-up" style="animation-delay: 0.4s">
-                <a href="https://github.com/oeiru" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white transition-colors" aria-label="GitHub">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="https://www.last.fm/user/D_a_l_e_K" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors" aria-label="Last.fm">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                </a>
-                <a href="https://oeiru.bearblog.dev/" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white transition-colors" aria-label="Bear Blog">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-                </a>
-                <a href="https://x.com/VKostovsky" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" aria-label="X">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://openvk.org/vkostovsky" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors" aria-label="OpenVK">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                </a>
-                <a href="https://www.tumblr.com/blog/oeiru" target="_blank" rel="noreferrer" class="social-link text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors" aria-label="Tumblr">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.4h2.652v5.835h3.758v2.664h-3.758v7.522c0 1.129.361 2.698 2.376 2.698 1.016 0 1.815-.429 1.815-.429l1.083 2.648s-.943.514-2.189.514z"/></svg>
-                </a>
-            </div>
+<header id="topnav">
+  <div class="nav-in">
+    <a class="logo" href="#profile">★ KOSTOVSKY<b>//</b><span class="lcv">CV</span></a>
+    <nav class="nlinks" aria-label="Разделы">
+      <a class="nlink on" data-nav="profile" href="#profile">Профиль</a>
+      <a class="nlink" data-nav="resumes" href="#resumes">Резюме</a>
+      <a class="nlink" data-nav="contact" href="#contact">Контакты</a>
+    </nav>
+    <div class="nav-sp"></div>
+    <div class="nav-act">
+      <button id="sndBtn" aria-pressed="true" aria-label="Звук: джазовый луп и эффекты" title="Звук: джазовый луп и эффекты (клавиша M)">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="sndLbl">ЗВУК ВКЛ</span>
+      </button>
+      <button class="btn" data-print><span>Печать / PDF</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ПРОФИЛЬ ================= -->
+  <section id="profile">
+    <svg class="deco-star" style="top:-10px;right:6%;width:44px;color:var(--pop)" viewBox="-50 -50 100 100" fill="currentColor"><use href="#p-star"/></svg>
+    <div class="hero">
+      <div class="h-stage">
+        <span class="eyebrow">НГТУ · ФПМИ · ВЫПУСК 2026 · НОВОСИБИРСК</span>
+        <div class="hero-title"><h1><span class="l1">Владимир</span><span class="l2">Костовский</span></h1></div>
+        <p class="hero-sub">Прикладной программист · <b>4 версии резюме</b> под 4 направления</p>
+        <div class="chips-row">
+          <span>C++17</span><span>.NET 10</span><span>LINUX · 9 ЛЕТ</span><span>PYTORCH</span><span>ENGLISH B2</span>
         </div>
-
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <svg class="w-6 h-6 text-gray-500 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-            </svg>
+        <div class="cta-row">
+          <a class="btn" href="#resumes"><span>★ Выбрать резюме</span></a>
+          <a class="btn ghost" href="#contact"><span>Контакты</span></a>
         </div>
-    </section>
-
-    <section id="about" class="py-20 px-6 fade-in-section">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-300 dark:to-purple-300 bg-clip-text text-transparent">
-                    О себе
-                </span>
-            </h2>
-            <div class="glass-card rounded-2xl p-8 md:p-12 shadow-2xl border border-white/60 dark:border-gray-700/70">
-                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                    Привет, я OEIRU. Я начинающий разработчик, которому нравится не просто писать код, а понимать, почему он работает именно так.
-                </p>
-                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                    Больше всего меня цепляют C++, Python, JavaScript, компьютерная графика, OpenGL, алгоритмы и системные темы. Я собираю здесь публичный след: что изучаю, что пробую и какие проекты постепенно довожу до нормального вида.
-                </p>
-                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                    Хочу, чтобы это портфолио было живым: без лишней официальности, но с понятной картиной навыков, интересов и способов со мной связаться.
-                </p>
-            </div>
+        <div class="mini-stats">
+          <div><b>4</b><i>версии резюме</i></div>
+          <div><b>6+</b><i>проектов</i></div>
+          <div><b>15</b><i>человек в команде</i></div>
+          <div><b>13,2 млн</b><i>позиций в датасете</i></div>
         </div>
-    </section>
-
-    <section id="skills" class="py-20 px-6 fade-in-section">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-300 dark:to-purple-300 bg-clip-text text-transparent">
-                    Навыки и интересы
-                </span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="glass-card rounded-2xl p-6 shadow-xl border border-white/60 dark:border-gray-700/70">
-                    <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Технологии</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 rounded-full text-sm font-semibold">C++</span>
-                        <span class="skill-tag px-4 py-2 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-200 rounded-full text-sm font-semibold">Python</span>
-                        <span class="skill-tag px-4 py-2 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-200 rounded-full text-sm font-semibold">JavaScript</span>
-                        <span class="skill-tag px-4 py-2 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-200 rounded-full text-sm font-semibold">OpenGL</span>
-                        <span class="skill-tag px-4 py-2 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 rounded-full text-sm font-semibold">GLUT</span>
-                        <span class="skill-tag px-4 py-2 bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-200 rounded-full text-sm font-semibold">HTML/CSS</span>
-                        <span class="skill-tag px-4 py-2 bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-200 rounded-full text-sm font-semibold">GitHub Pages</span>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6 shadow-xl border border-white/60 dark:border-gray-700/70">
-                    <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Области интересов</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-200 rounded-full text-sm font-semibold">3D-графика</span>
-                        <span class="skill-tag px-4 py-2 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-200 rounded-full text-sm font-semibold">Визуализация</span>
-                        <span class="skill-tag px-4 py-2 bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-200 rounded-full text-sm font-semibold">Веб-разработка</span>
-                        <span class="skill-tag px-4 py-2 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-200 rounded-full text-sm font-semibold">Алгоритмы</span>
-                        <span class="skill-tag px-4 py-2 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-200 rounded-full text-sm font-semibold">Архитектура ПО</span>
-                        <span class="skill-tag px-4 py-2 bg-lime-100 dark:bg-lime-900/40 text-lime-700 dark:text-lime-200 rounded-full text-sm font-semibold">Системное программирование</span>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="hero-art-wrap">
+        <div class="hero-art" id="heroArt">
+          <div class="hero-roman" id="heroNum">01</div>
+          <svg class="big-em" id="heroEm" style="color:#e60012" viewBox="0 0 240 240" role="img" aria-label="Эмблема выбранной версии резюме"><use id="heroUse" href="#em-cube"/></svg>
+          <div class="arcana-chip" id="heroChip">ВЕРСИЯ 01 · C++ · СИСТЕМЫ</div>
+          <svg class="deco-star" style="bottom:64px;right:18px;width:30px;color:var(--pop)" viewBox="-50 -50 100 100" fill="currentColor"><use href="#p-star"/></svg>
+          <svg class="deco-star" style="top:56px;right:40%;width:20px;color:var(--paper);animation-delay:.6s" viewBox="-50 -50 100 100" fill="currentColor"><use href="#p-star"/></svg>
         </div>
-    </section>
+        <div class="code-plate" id="heroCode">RENDER</div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-in">
+      <span>&nbsp;C++17 ★ ECS ★ PBR ★ OPENGL ★ .NET 10 ★ AVALONIA ★ LINUX ★ WIREGUARD ★ DOCKER ★ ZABBIX ★ PYTORCH ★ ONNX ★ МКЭ ★ SQL ★ GIT ★ MPI ★</span>
+      <span>&nbsp;C++17 ★ ECS ★ PBR ★ OPENGL ★ .NET 10 ★ AVALONIA ★ LINUX ★ WIREGUARD ★ DOCKER ★ ZABBIX ★ PYTORCH ★ ONNX ★ МКЭ ★ SQL ★ GIT ★ MPI ★</span>
+    </div></div>
+  </section>
 
-    <section id="projects" class="py-20 px-6 fade-in-section">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-300 dark:to-purple-300 bg-clip-text text-transparent">
-                    Проекты
-                </span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="https://github.com/oeiru" target="_blank" rel="noreferrer" class="project-card glass-card rounded-2xl p-6 shadow-xl border border-white/60 dark:border-gray-700/70 block">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">OpenGL experiments</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-5">Место для графических экспериментов, небольших сцен и визуализаций.</p>
-                    <span class="inline-flex px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 text-sm font-semibold">C++ / OpenGL</span>
-                </a>
-                <a href="https://github.com/oeiru/oeiru.github.io" target="_blank" rel="noreferrer" class="project-card glass-card rounded-2xl p-6 shadow-xl border border-white/60 dark:border-gray-700/70 block">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Portfolio site</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-5">Этот сайт: GitHub Pages, аккуратный HTML/CSS и визуальная личная страница.</p>
-                    <span class="inline-flex px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 text-sm font-semibold">HTML / CSS</span>
-                </a>
-                <a href="https://oeiru.bearblog.dev/" target="_blank" rel="noreferrer" class="project-card glass-card rounded-2xl p-6 shadow-xl border border-white/60 dark:border-gray-700/70 block">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">Blog</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-5">Отдельное место для записей, мыслей и более свободного текста.</p>
-                    <span class="inline-flex px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-200 text-sm font-semibold">Bear Blog</span>
-                </a>
-            </div>
+  <!-- ================= РЕЗЮМЕ ================= -->
+  <section id="resumes">
+    <svg class="deco-star" style="top:34px;right:2%;width:34px;color:var(--main)" viewBox="-50 -50 100 100" fill="currentColor"><use href="#p-star"/></svg>
+    <h2 class="banner rv">ВЫБЕРИТЕ РЕЗЮМЕ</h2>
+    <p class="sect-sub rv">Одна страница — четыре версии под разные вакансии. Переключение: клик или клавиши 1–4.</p>
+    <div id="selector" role="tablist" aria-label="Версии резюме"></div>
+
+    <div class="sheet rv">
+      <div class="sh-head" id="r-head"></div>
+      <div class="sheet-grid">
+        <div class="paper-panel">
+          <h3>О СЕБЕ</h3>
+          <p class="about-txt" id="r-about"></p>
+          <div class="focus" id="r-focus"></div>
         </div>
-    </section>
-
-    <section id="contact" class="py-20 px-6 fade-in-section">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-8">
-                <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-300 dark:to-purple-300 bg-clip-text text-transparent">
-                    Связаться со мной
-                </span>
-            </h2>
-            <p class="text-xl text-gray-600 dark:text-gray-300 mb-12">
-                Буду рад пообщаться, обсудить идеи или получить обратную связь по проектам.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="mailto:VladimirKostovsky@yandex.ru" class="social-link px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    Написать письмо
-                </a>
-                <a href="https://t.me/VKostovsky" target="_blank" rel="noreferrer" class="social-link px-8 py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    Telegram
-                </a>
-                <a href="https://vk.com/kostovske" target="_blank" rel="noreferrer" class="social-link px-8 py-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
-                    VK
-                </a>
-            </div>
+        <div class="stats-panel">
+          <h3>★ Профиль навыков</h3>
+          <svg id="radar" viewBox="0 0 360 330" role="img" aria-label="Гексагональная диаграмма навыков"></svg>
+          <div id="bars"></div>
+          <p class="legend">S — экспертный · A — уверенный · B — рабочий · C — базовый</p>
         </div>
-    </section>
-
-    <footer class="py-8 px-6 border-t border-gray-200 dark:border-gray-800">
-        <div class="max-w-4xl mx-auto text-center text-gray-600 dark:text-gray-400">
-            <p>&copy; 2026 OEIRU. Все права защищены.</p>
+      </div>
+      <h3 class="mini-banner">Опыт и проекты</h3>
+      <div id="projects"></div>
+      <div class="edu-grid">
+        <div class="paper-panel rv">
+          <h3>ОБРАЗОВАНИЕ</h3>
+          <ul>
+            <li><b>НГТУ</b> — ФПМИ, «Компьютерное моделирование и информационные технологии», бакалавриат, 2021–2026.</li>
+            <li><b>ЗФТШ при МФТИ</b> — математика, физика, 2019–2021.</li>
+          </ul>
         </div>
-    </footer>
+        <div class="paper-panel rv">
+          <h3>КУРСЫ</h3>
+          <ul id="courses"></ul>
+        </div>
+        <div class="paper-panel rv">
+          <h3>ПОДТВЕРЖДЕНО</h3>
+          <div class="badges">
+            <span>Матстатистика</span><span>Алгоритмы и СД</span><span>Linux</span><span>Git</span><span>Docker</span>
+          </div>
+          <p class="cert-note">Цифровой паспорт компетенций · IT-компетенции подтверждены на Госуслугах.<br>
+          2021 — <b>1-е место</b>, вузовский конкурс машин Голдберга.<br>Английский — B2 · Русский — родной.</p>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn" data-print><span>⎙ Версия для печати / PDF</span></button>
+        <button class="btn ghost" id="copyText"><span>⧉ Скопировать текстом</span></button>
+        <button class="btn ghost" id="nextResume"><span>Следующее резюме →</span></button>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        const themeToggle = document.getElementById('theme-toggle');
-        const html = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'dark';
+  <!-- ================= КОНТАКТЫ ================= -->
+  <section id="contact">
+    <h2 class="banner rv">КОНТАКТЫ</h2>
+    <p class="sect-sub rv">Открыт к предложениям · отвечаю в течение дня · удобный канал — Telegram</p>
+    <div class="paper-panel calling-card rv">
+      <div class="stamp">OPEN TO WORK</div>
+      <div id="ransom" aria-label="Открыт к предложениям"></div>
+      <p class="cc-text">Рассматриваю позиции <b>Junior</b>: C++, C#/.NET, системное администрирование Linux и Python/ML.
+      </p>
+      <div class="avail"><span>НОВОСИБИРСК</span><span>ПОЛНАЯ ЗАНЯТОСТЬ</span><span>ГОТОВ К ТЕСТОВОМУ ЗАДАНИЮ</span></div>
+      <div class="crow"><span class="clabel">ТЕЛЕФОН</span><span class="cval">+7 (995) 422-44-22</span>
+        <button class="cbtn" data-copy="+7 (995) 422-44-22">КОПИЯ</button><a class="cbtn go" href="tel:+79954224422">ПОЗВОНИТЬ</a></div>
+      <div class="crow"><span class="clabel">ПОЧТА</span><span class="cval">vladimirkostovsky@yandex.ru</span>
+        <button class="cbtn" data-copy="vladimirkostovsky@yandex.ru">КОПИЯ</button><a class="cbtn go" href="mailto:vladimirkostovsky@yandex.ru">НАПИСАТЬ</a></div>
+      <div class="crow"><span class="clabel">TELEGRAM</span><span class="cval">@vkostovsky</span>
+        <button class="cbtn" data-copy="@vkostovsky">КОПИЯ</button><a class="cbtn go" href="https://t.me/vkostovsky" target="_blank" rel="noopener">ОТКРЫТЬ</a></div>
+      <div class="crow"><span class="clabel">GITHUB</span><span class="cval">github.com/oeiru</span>
+        <button class="cbtn" data-copy="github.com/oeiru">КОПИЯ</button><a class="cbtn go" href="https://github.com/oeiru" target="_blank" rel="noopener">ОТКРЫТЬ</a></div>
+      <div class="vcf-row">
+        <button class="btn small" id="vcfBtn"><span>⭳ Сохранить контакт (.vcf)</span></button>
+        <span class="vcf-hint">Файл добавится в адресную книгу телефона или почтового клиента.</span>
+      </div>
+      <p class="signature">— Владимир Костовский, Новосибирск ★</p>
+    </div>
+  </section>
+</main>
 
-        html.classList.remove('light', 'dark');
-        html.classList.add(savedTheme);
+<footer>
+  <b>KOSTOVSKY//CV</b> · 2026<br>
+  Горячие клавиши: <b>1–4</b> — версии резюме · <b>M</b> — звук · выбранная версия и настройка звука запоминаются
+</footer>
 
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+<div id="cutin" aria-hidden="true">
+  <div class="ci-shard s1"></div><div class="ci-shard s2"></div>
+  <div class="ci-core">
+    <svg class="ci-em" id="ciEm" style="color:#e60012" viewBox="0 0 240 240"><use id="ciUse" href="#em-cube"/></svg>
+    <div class="ci-code" id="ciCode">RENDER</div>
+    <div class="ci-sub" id="ciSub">ВЕРСИЯ 01 · C++ · СИСТЕМЫ</div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="print-sheet"></div>
 
-            html.classList.remove(currentTheme);
-            html.classList.add(newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
+<noscript><div style="position:fixed;inset:0;z-index:300;background:#0a0a0f;color:#f4efe6;padding:40px;font-family:sans-serif">
+Для интерактивной версии нужен JavaScript. Кратко: Костовский Владимир Игоревич, Новосибирск, +7 (995) 422-44-22,
+vladimirkostovsky@yandex.ru, Telegram @vkostovsky, github.com/oeiru — выпускник ФПМИ НГТУ 2026.
+Направления: C++17 (дипломный 3D-движок), C#/.NET, администрирование Linux, Python/ML.</div></noscript>
 
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in-section').forEach(section => {
-            observer.observe(section);
-        });
-    </script>
 </body>
 </html>

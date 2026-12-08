@@ -1,6 +1,0 @@
-theme: jekyll-theme-primer
-title: OEIRU
-description: Портфолио и проекты
-exclude:
-  - .agents/
-  - .codex/
